@@ -1,0 +1,5 @@
+<?php
+//The framework is the Composer package vilshub/zionlight-core. Update it with: composer update
+require_once(__DIR__."/app/lib/vendor/autoload.php");
+require_once(__DIR__."/app/lib/vendor/vilshub/zionlight-core/src/boot/cli.php");
+?>

@@ -1,0 +1,9 @@
+app/lib/vendor
+app/lib/vendor/*
+
+composer.lock
+.env
+.env.testing
+.env.*
+logs/*.log
+logs/mail/

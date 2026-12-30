@@ -1,0 +1,27 @@
+{
+  "name": "vilshub/zionlight-example-mobile-api",
+  "description": "Zion Light API Server example: accounts and tokens for a mobile app",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": "^8.0",
+    "vilshub/zionlight-core": "^1.0"
+  },
+  "autoload": {
+    "classmap": [
+      "app/lib/classes/application/controllers/",
+      "app/lib/classes/application/middlewares/",
+      "app/lib/classes/application/models/",
+      "app/lib/traits/application/"
+    ]
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "config": {
+    "vendor-dir": "app/lib/vendor"
+  },
+  "require-dev": {
+    "kint-php/kint": "dev-master",
+    "phpunit/phpunit": "^9.6 || ^10.5 || ^11.5@stable"
+  }
+}

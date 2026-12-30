@@ -1,0 +1,39 @@
+Options -Indexes
+RewriteEngine on
+
+
+
+# Apache keeps this header, which carries tokens, from PHP
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Send Requests To Front Controller...
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]
+
+
+##_________________________________________Cache control________________________________________##
+# Declare fonts content-type
+AddType application/vnd.ms-fontobject .eot
+AddType application/x-font-ttf .ttf
+AddType application/x-font-opentype .otf
+AddType application/x-font-woff .woff
+AddType image/svg+xml .svg
+
+<filesmatch "\.(jpg|svg|png|jpeg|ico|JPG)$">
+  	Header set Cache-Control "max-age=86400, public"
+</filesmatch>
+
+<filesmatch "\.(ttf)$">
+    Header unset Cache-Control
+  	Header set Cache-Control "max-age=86400, public"
+	Header unset Expires
+	Header set Expires "Tue, 01 Jan 2021 02:00:00 GMT"
+	Header set MyHeader "Font file matched"
+</filesmatch>
+
+<IfModule mod_expires.c>
+    ExpiresActive on
+	ExpiresByType application/x-font-ttf "access plus 216000 seconds"
+</IfModule>
